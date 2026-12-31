@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070b1a;
+      --bg-mid: #0f1730;
+      --gold: #f6c453;
+      --gold-soft: #fde68a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border-soft: rgba(246, 196, 83, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #182347 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(246, 196, 83, 0.1);
+      color: var(--gold-soft);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff6d6 0%, var(--gold) 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 40px rgba(246, 196, 83, 0.25);
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .time-box {
+      min-width: 84px;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .time-num {
+      display: block;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%);
+      color: #0b1020;
+      box-shadow: 0 8px 25px rgba(246, 196, 83, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(246, 196, 83, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(246, 196, 83, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Section Styling */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--gold-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Polaroid Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .polaroid {
+      background: #fdfbf7;
+      padding: 12px 12px 24px;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform: rotate(var(--rot, 0deg));
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-6px);
+      box-shadow: 0 24px 55px rgba(246, 196, 83, 0.28);
+      z-index: 5;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .polaroid figcaption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+      margin-top: 0.75rem;
+      line-height: 1.2;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 90vw;
+      max-height: 88vh;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 76vh;
+      border-radius: 10px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      color: var(--gold-soft);
+      margin-top: 0.9rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid var(--border-soft);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Wishes Cards */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .wish-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 2rem 1.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .wish-icon {
+      font-size: 2rem;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .wish-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--gold-soft);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .wish-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Toast Footer */
+    .toast-box {
+      max-width: 760px;
+      margin: 0 auto 4rem;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(246, 196, 83, 0.12), rgba(15, 23, 48, 0.7));
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .toast-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--gold-soft);
+      margin-bottom: 1rem;
+    }
+
+    .toast-box p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .signoff {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: #94a3b8;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <div class="content">
+    <header class="hero">
+      <span class="badge">✨ Farewell 2026 &bull; Hello 2027 ✨</span>
+      <h1>Happy New Year,<br>My Favorite Crew!</h1>
+      <p class="hero-sub">
+        Here&rsquo;s to the beach sunsets, late-night laughs, random food stops, birthday cakes,
+        and every unforgettable moment that made 2026 pure magic. Wishing you all the brightest year ahead!
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Seconds</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#memories" class="btn btn-primary">Explore Our Memories</a>
+        <button class="btn btn-outline" id="celebrate-btn">Launch Fireworks 🎆</button>
+      </div>
+    </header>
+
+    <section id="memories">
+      <div class="section-head">
+        <h2>Our 2026 Highlight Reel</h2>
+        <p>Click any Polaroid to relive the moment up close.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="polaroid" style="--rot:-2.2deg" data-caption="Golden hour waves &amp; the best company">
+          <img src="input_file_0.png" alt="Friends smiling together on the beach at sunset" loading="lazy">
+          <figcaption>Golden hour waves &amp; the best company</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:1.8deg" data-caption="Smiles, brick walls &amp; good vibes">
+          <img src="input_file_1.png" alt="Three friends taking a selfie" loading="lazy">
+          <figcaption>Smiles, brick walls &amp; good vibes</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-1.5deg" data-caption="Table full of chaos &amp; laughter">
+          <img src="input_file_2.png" alt="Friends hanging out together at a cafe table" loading="lazy">
+          <figcaption>Table full of chaos &amp; laughter</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:2.4deg" data-caption="Sweet desserts &amp; even sweeter friends">
+          <img src="input_file_3.png" alt="Three friends enjoying dessert together" loading="lazy">
+          <figcaption>Sweet desserts &amp; even sweeter friends</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-2deg" data-caption="Cake nights &amp; birthday wishes">
+          <img src="input_file_4.png" alt="Friend holding a celebration cake smiling" loading="lazy">
+          <figcaption>Cake nights &amp; birthday wishes</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:1.4deg" data-caption="The full squad back in action">
+          <img src="input_file_5.png" alt="Group photo of friends inside a restaurant" loading="lazy">
+          <figcaption>The full squad back in action</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-1.8deg" data-caption="Late-night street hangouts">
+          <img src="input_file_6.png" alt="Friends taking a night group selfie" loading="lazy">
+          <figcaption>Late-night street hangouts</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:2.1deg" data-caption="City lights &amp; spontaneous plans">
+          <img src="input_file_7.png" alt="Friends smiling together on the street at night" loading="lazy">
+          <figcaption>City lights &amp; spontaneous plans</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-1.2deg" data-caption="Sitting on the steps, dreaming big">
+          <img src="input_file_8.png" alt="Friends sitting together on lit steps" loading="lazy">
+          <figcaption>Sitting on the steps, dreaming big</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="wishes">
+      <div class="section-head">
+        <h2>My Wishes for You in 2027</h2>
+        <p>Four simple things I hope this new chapter brings to every single one of you.</p>
+      </div>
+
+      <div class="wishes-grid">
+        <div class="wish-card">
+          <span class="wish-icon">🌟</span>
+          <h3>Big Wins &amp; Bold Moves</h3>
+          <p>May every goal you&rsquo;ve been quietly working toward come together smoothly and open doors you didn&rsquo;t even expect.</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">💛</span>
+          <h3>Good Health &amp; Peace</h3>
+          <p>Wishing you calm mornings, restful nights, strong health, and the kind of peace that stays even on busy days.</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">✈️</span>
+          <h3>More Trips &amp; Food Stops</h3>
+          <p>More beach walks, spontaneous rides, new places to explore, and tables overflowing with good food and loud laughter.</p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">🥂</span>
+          <h3>Always Together</h3>
+          <p>No matter how busy 2027 gets, may we always find time to meet up, catch up, and keep making memories like these.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="toast-box">
+        <h2>Here&rsquo;s to 2027!</h2>
+        <p>
+          Thank you all for being the best part of 2026. Every hangout, every silly joke, and every memory
+          we made means the world. Let&rsquo;s make 2027 even louder, happier, and more unforgettable.
+        </p>
+        <div class="signoff">With lots of love &amp; cheers to the year ahead ✨</div>
+      </div>
+    </section>
+
+    <footer>Made with warmth for the best friends &bull; Happy New Year 2027</footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Expanded memory">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Countdown to Jan 1, 2027
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<div class="time-box" style="min-width:260px;"><span class="time-num">🎉 Happy 2027! 🎉</span><span class="time-label">Cheers to a brand new year</span></div>';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    document.querySelectorAll('.polaroid').forEach(card => {
+      card.addEventListener('click', () => {
+        lbImg.src = card.querySelector('img').src;
+        lbCap.textContent = card.dataset.caption;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Fireworks Canvas
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    const colors = ['#f6c453', '#fde68a', '#fb7185', '#60a5fa', '#a78bfa', '#34d399', '#ffffff'];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function burst(x, y, count = 48) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.015,
+          color: Math.random() > 0.25 ? color : '#ffffff',
+          size: 1.5 + Math.random() * 2.2
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Gentle periodic fireworks
+    setTimeout(() => burst(w * 0.3, h * 0.28), 400);
+    setTimeout(() => burst(w * 0.7, h * 0.24), 900);
+    setInterval(() => {
+      if (Math.random() < 0.75) {
+        burst(w * (0.15 + Math.random() * 0.7), h * (0.12 + Math.random() * 0.38), 38);
+      }
+    }, 2200);
+
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          burst(w * (0.15 + Math.random() * 0.7), h * (0.15 + Math.random() * 0.45), 60);
+        }, i * 180);
+      }
+    });
+  </script>
+</body>
+</html>
